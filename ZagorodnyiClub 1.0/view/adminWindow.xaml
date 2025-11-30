@@ -1,0 +1,264 @@
+﻿<Window x:Class="ZagorodnyiClub_1._0.view.adminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ZagorodnyiClub_1._0.view"
+        mc:Ignorable="d"
+        Title="adminWindow" Height="450" Width="800">
+    <Window.Resources>
+        <!-- Стили -->
+        <SolidColorBrush x:Key="AdminDarkBlue" Color="#1E3A5F"/>
+        <SolidColorBrush x:Key="AdminBlue" Color="#2E5090"/>
+        <SolidColorBrush x:Key="AdminLightBlue" Color="#4A76B8"/>
+        <SolidColorBrush x:Key="AdminWhite" Color="White"/>
+        <SolidColorBrush x:Key="AdminGray" Color="#F5F5F5"/>
+        <SolidColorBrush x:Key="AdminGreen" Color="#2E7D32"/>
+        <SolidColorBrush x:Key="AdminRed" Color="#C62828"/>
+
+        <Style x:Key="AdminButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AdminBlue}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SearchTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource AdminWhite}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AdminLightBlue}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource AdminDarkBlue}"/>
+            <Setter Property="Height" Value="40"/>
+        </Style>
+
+        <Style x:Key="FilterTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource AdminGray}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AdminLightBlue}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{StaticResource AdminDarkBlue}"/>
+            <Setter Property="Height" Value="35"/>
+        </Style>
+
+        <Style x:Key="ListViewHeaderStyle" TargetType="GridViewColumnHeader">
+            <Setter Property="Background" Value="{StaticResource AdminBlue}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+
+        <Style x:Key="ListViewItemStyle" TargetType="ListViewItem">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E3F2FD"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource AdminLightBlue}"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <!-- Основной контейнер -->
+    <Border CornerRadius="10" Margin="10" Background="{StaticResource AdminDarkBlue}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Шапка -->
+            <Border Grid.Row="0" Background="{StaticResource AdminBlue}" CornerRadius="10,10,0,0" Padding="15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="👥" FontSize="20" Margin="0,0,10,0"/>
+                        <TextBlock Text="Управление клиентами" 
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource AdminWhite}"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="1" Text="Загородный Клуб • Административная панель" 
+                               Foreground="{StaticResource AdminWhite}"
+                               HorizontalAlignment="Center"
+                               FontSize="12"/>
+
+                    <Button Grid.Column="2" Content="✕" 
+                            Background="Transparent" 
+                            BorderThickness="0"
+                            Foreground="{StaticResource AdminWhite}"
+                            FontSize="16"
+                            FontWeight="Bold"/>
+                </Grid>
+            </Border>
+
+            <!-- Панель поиска и фильтров -->
+            <Border Grid.Row="1" Background="{StaticResource AdminWhite}" Padding="15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Поиск и фильтры -->
+                    <StackPanel Grid.Column="0">
+                        <!-- Строка поиска -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Button Content="🔍 Поиск" 
+                                    Style="{StaticResource AdminButtonStyle}"
+                                    Width="150"
+                                    Height="40"
+                                    Margin="10,0,0,0"
+                                    Name="searchBtn"
+                                    Click="searchBtn_Click"/>
+                        </StackPanel>
+
+                        <!-- Фильтры -->
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel Margin="0,0,15,0">
+                                <TextBlock Text="Фильтр по имени" 
+                                           Foreground="{StaticResource AdminDarkBlue}" 
+                                           FontSize="11"
+                                           FontWeight="SemiBold"
+                                           Margin="0,0,0,2"/>
+                                <TextBox Style="{StaticResource FilterTextBoxStyle}" 
+                                         Width="180"
+                                         Text=""
+                                         Name="filterNameTb"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,15,0">
+                                <TextBlock Text="Фильтр по телефону" 
+                                           Foreground="{StaticResource AdminDarkBlue}" 
+                                           FontSize="11"
+                                           FontWeight="SemiBold"
+                                           Margin="0,0,0,2"/>
+                                <TextBox Style="{StaticResource FilterTextBoxStyle}" 
+                                         Width="180"
+                                         Text=""
+                                         Name="filterPhoneTb"/>
+                            </StackPanel>
+
+                           
+                        </StackPanel>
+                    </StackPanel>
+
+                </Grid>
+            </Border>
+
+            <!-- Список клиентов -->
+            <Border Grid.Row="2" Background="{StaticResource AdminWhite}" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- ListView с клиентами -->
+                    <ListView Name="userLv" Grid.Row="0" BorderThickness="0">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="name" Width="70">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="👤" Margin="0,0,5,0"/>
+                                                <TextBlock Text="{Binding name}" 
+                                                           Foreground="{StaticResource AdminDarkBlue}"
+                                                           FontWeight="SemiBold"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+
+                                <GridViewColumn Header="phone" Width="150">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding phone}" 
+                                                       Padding="10,8"
+                                                       Foreground="{StaticResource AdminDarkBlue}"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+
+                                <GridViewColumn Header="Email" Width="200">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding email}" 
+                                                       Padding="10,8"
+                                                       Foreground="{StaticResource AdminDarkBlue}"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+
+                                <GridViewColumn Header="role" Width="120">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{Binding MembershipColor}" 
+                                                    CornerRadius="3" 
+                                                    Padding="5,2" 
+                                                    Margin="10,5">
+                                                <TextBlock Text="{Binding role.name}" 
+                                                           Foreground="{StaticResource AdminDarkBlue}"
+                                                           FontSize="10"
+                                                           FontWeight="SemiBold"
+                                                           HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <!-- Футер -->
+            <Border Grid.Row="3" Background="{StaticResource AdminBlue}" CornerRadius="0,0,10,10" Padding="10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" 
+                               Text="Администратор: Сидоров А.В. • Обновлено: сегодня 15:45" 
+                               Foreground="{StaticResource AdminWhite}" 
+                               FontSize="10"/>
+
+                    
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

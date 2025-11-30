@@ -1,0 +1,282 @@
+﻿<Window x:Class="ZagorodnyiClub_1._0.view.regestrationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ZagorodnyiClub_1._0.view"
+        mc:Ignorable="d"
+        Title="regestrationWindow" Height="720" Width="1000">
+    <Window.Resources>
+        <!-- Стили -->
+        <SolidColorBrush x:Key="AdminDarkBlue" Color="#1E3A5F"/>
+        <SolidColorBrush x:Key="AdminBlue" Color="#2E5090"/>
+        <SolidColorBrush x:Key="AdminLightBlue" Color="#4A76B8"/>
+        <SolidColorBrush x:Key="AdminWhite" Color="White"/>
+        <SolidColorBrush x:Key="AdminGray" Color="#F5F5F5"/>
+        <SolidColorBrush x:Key="AdminGreen" Color="#2E7D32"/>
+        <SolidColorBrush x:Key="AdminRed" Color="#C62828"/>
+
+        <Style x:Key="AdminButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AdminGreen}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="AdminTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource AdminGray}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AdminLightBlue}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource AdminDarkBlue}"/>
+            <Setter Property="Height" Value="45"/>
+        </Style>
+
+        <Style x:Key="AdminPasswordBoxStyle" TargetType="PasswordBox">
+            <Setter Property="Background" Value="{StaticResource AdminGray}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AdminLightBlue}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource AdminDarkBlue}"/>
+            <Setter Property="Height" Value="45"/>
+        </Style>
+
+        <Style x:Key="AdminComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Background" Value="{StaticResource AdminGray}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AdminLightBlue}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource AdminDarkBlue}"/>
+            <Setter Property="Height" Value="45"/>
+        </Style>
+
+        <Style x:Key="CloseButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="{StaticResource AdminWhite}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Width="25" Height="25" Background="Transparent">
+                            <TextBlock Text="✕" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- Основной контейнер -->
+    <Border CornerRadius="10" Margin="15">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Шапка -->
+            <Border Grid.Row="0" Background="{StaticResource AdminDarkBlue}" CornerRadius="10,10,0,0" Padding="15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="👑" FontSize="20" Margin="0,0,10,0"/>
+                        <TextBlock Text="Регистрация администратора" 
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource AdminWhite}"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="1" Style="{StaticResource CloseButtonStyle}"/>
+                </Grid>
+            </Border>
+
+            <!-- Основное содержимое -->
+            <Border Grid.Row="1" Background="{StaticResource AdminWhite}" Padding="25">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- Заголовок -->
+                        <TextBlock Text="Создание учетной записи администратора" 
+                                   Foreground="{StaticResource AdminDarkBlue}" 
+                                   FontWeight="Bold"
+                                   FontSize="18"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,25"
+                                   TextWrapping="Wrap"/>
+
+                        <!-- Иконка -->
+                        <Border Width="70" Height="70" 
+                                Background="{StaticResource AdminLightBlue}" 
+                                CornerRadius="35"
+                                HorizontalAlignment="Center"
+                                Margin="0,0,0,20">
+                            <TextBlock Text="🔐" 
+                                       FontSize="30"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+
+                        <!-- Личная информация -->
+                        <TextBlock Text="Личная информация" 
+                                   Foreground="{StaticResource AdminDarkBlue}" 
+                                   FontWeight="SemiBold"
+                                   FontSize="14"
+                                   Margin="0,0,0,15"/>
+
+                        <!-- Имя -->
+                        <TextBlock Text="Имя" 
+                                   Foreground="{StaticResource AdminDarkBlue}" 
+                                   FontSize="12"
+                                   Margin="0,0,0,5"/>
+                        <TextBox Style="{StaticResource AdminTextBoxStyle}" 
+                                 Text=""/>
+
+                        <!-- Фамилия -->
+                        <TextBlock Text="Фамилия" 
+                                   Foreground="{StaticResource AdminDarkBlue}" 
+                                   FontSize="12"
+                                   Margin="0,15,0,5"/>
+                        <TextBox Style="{StaticResource AdminTextBoxStyle}" 
+                                 Text=""/>
+
+                        <!-- Отчество -->
+                        <TextBlock Text="Отчество" 
+                                   Foreground="{StaticResource AdminDarkBlue}" 
+                                   FontSize="12"
+                                   Margin="0,15,0,5"/>
+                        <TextBox Style="{StaticResource AdminTextBoxStyle}" 
+                                 Text=""/>
+
+                        <!-- Контактная информация -->
+                        <TextBlock Text="Контактная информация" 
+                                   Foreground="{StaticResource AdminDarkBlue}" 
+                                   FontWeight="SemiBold"
+                                   FontSize="14"
+                                   Margin="0,25,0,15"/>
+
+                        <!-- Телефон -->
+                        <TextBlock Text="Телефон" 
+                                   Foreground="{StaticResource AdminDarkBlue}" 
+                                   FontSize="12"
+                                   Margin="0,0,0,5"/>
+                        <TextBox Style="{StaticResource AdminTextBoxStyle}" 
+                                 Text=""/>
+
+                        <!-- Email -->
+                        <TextBlock Text="Email" 
+                                   Foreground="{StaticResource AdminDarkBlue}" 
+                                   FontSize="12"
+                                   Margin="0,15,0,5"/>
+                        <TextBox Style="{StaticResource AdminTextBoxStyle}" 
+                                 Text=""/>
+
+                        <!-- Роль -->
+                        <TextBlock Text="Роль (Role ID)" 
+                                   Foreground="{StaticResource AdminDarkBlue}" 
+                                   FontSize="12"
+                                   Margin="0,15,0,5"/>
+                        <TextBox Style="{StaticResource AdminTextBoxStyle}" 
+                                 Text="1"/>
+                            <!-- Учетные данные -->
+                        <TextBlock Text="Учетные данные" 
+                                   Foreground="{StaticResource AdminDarkBlue}" 
+                                   FontWeight="SemiBold"
+                                   FontSize="14"
+                                   Margin="0,25,0,15"/>
+
+                        <!-- Пароль -->
+                        <TextBlock Text="Пароль" 
+                                   Foreground="{StaticResource AdminDarkBlue}" 
+                                   FontSize="12"
+                                   Margin="0,0,0,5"/>
+                        <PasswordBox Style="{StaticResource AdminPasswordBoxStyle}"/>
+
+                        <!-- Подтверждение пароля -->
+                        <TextBlock Text="Подтверждение пароля" 
+                                   Foreground="{StaticResource AdminDarkBlue}" 
+                                   FontSize="12"
+                                   Margin="0,15,0,5"/>
+                        <PasswordBox Style="{StaticResource AdminPasswordBoxStyle}"/>
+
+                        <!-- Индикатор совпадения паролей -->
+                        <Border Background="#E8F5E8" 
+                                CornerRadius="5" 
+                                Padding="10" 
+                                Margin="0,10,0,0"
+                                BorderThickness="1"
+                                BorderBrush="#C8E6C9">
+                            <TextBlock Text="✅ Пароли совпадают" 
+                                       Foreground="{StaticResource AdminGreen}"
+                                       FontSize="11"
+                                       HorizontalAlignment="Center"/>
+                        </Border>
+
+                        <!-- Требования к паролю -->
+                        <Border Background="#FFF3E0" 
+                                CornerRadius="5" 
+                                Padding="15" 
+                                Margin="0,20,0,0"
+                                BorderThickness="1"
+                                BorderBrush="#FFCC80">
+                            <StackPanel>
+                                <TextBlock Text="Требования к паролю:" 
+                                           Foreground="{StaticResource AdminDarkBlue}" 
+                                           FontWeight="SemiBold"
+                                           FontSize="11"
+                                           Margin="0,0,0,5"/>
+                                <TextBlock Text="• Минимум 8 символов" 
+                                           Foreground="{StaticResource AdminDarkBlue}"
+                                           FontSize="10"/>
+                                <TextBlock Text="• Цифры и буквы" 
+                                           Foreground="{StaticResource AdminDarkBlue}"
+                                           FontSize="10"/>
+                                <TextBlock Text="• Специальные символы" 
+                                           Foreground="{StaticResource AdminDarkBlue}"
+                                           FontSize="10"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Кнопка регистрации -->
+                        <Button Content="Зарегистрировать администратора" 
+                                Style="{StaticResource AdminButtonStyle}"
+                                Height="45"
+                                FontSize="14"
+                                Margin="0,25,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Футер -->
+            <Border Grid.Row="2" Background="{StaticResource AdminDarkBlue}" CornerRadius="0,0,10,10" Padding="10">
+                <TextBlock Text="Загородный Клуб • Система управления администраторами" 
+                           Foreground="{StaticResource AdminWhite}" 
+                           TextAlignment="Center"
+                           FontSize="10" Cursor=""/>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
